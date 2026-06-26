@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://deotji1vgrikx"]
+
+[ext_resource type="PackedScene" uid="uid://bfxs41njt4ys" path="res://boneco.tscn" id="1_4to46"]
+[ext_resource type="Script" uid="uid://b08k41yikdl6h" path="res://Scripts/Etc/DevMonitorInterface.gd" id="2_26gr6"]
+
+[sub_resource type="Theme" id="Theme_26gr6"]
+Label/font_sizes/font_size = 10
+
+[node name="TestWorld" type="Node2D" unique_id=355062161]
+
+[node name="CharacterBody2D" parent="." unique_id=405415850 instance=ExtResource("1_4to46")]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1568866890]
+
+[node name="DevMonitorInterface" type="PanelContainer" parent="." unique_id=1134639343]
+offset_right = 40.0
+offset_bottom = 40.0
+theme = SubResource("Theme_26gr6")
+script = ExtResource("2_26gr6")
+metadata/_custom_type_script = "uid://b08k41yikdl6h"
