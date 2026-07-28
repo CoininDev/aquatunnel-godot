@@ -19,7 +19,6 @@ func _process(delta: float) -> void:
 	area.global_position = mgr.daddy.global_position
 
 func show() -> void:
-	print("enter")
 	var i = DevMonitorInfo.new()
 	i.name = mgr.daddy.name
 	if health_comp:
