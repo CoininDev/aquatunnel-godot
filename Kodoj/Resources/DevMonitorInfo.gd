@@ -3,4 +3,4 @@ extends Resource
 
 @export var name: String
 @export var hp: int
-@export var pos: Vector2
+@export var offset: Vector2

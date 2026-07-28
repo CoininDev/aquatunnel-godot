@@ -1,11 +1,13 @@
 class_name DevMonitorComp
 extends Component
 
+@export var radius: float
+
 var area: Area2D
 var health_comp: HealthComp
 func _ready() -> void:
 	var shape = CircleShape2D.new()
-	shape.radius = 10
+	shape.radius = radius
 	var col = CollisionShape2D.new()
 	col.shape = shape
 	area = Area2D.new()
@@ -23,5 +25,5 @@ func show() -> void:
 	i.name = mgr.daddy.name
 	if health_comp:
 		i.hp = health_comp.hp
-	i.pos = mgr.daddy.global_position
-	DevMonitor.show(i)
+	i.offset = Vector2(0, -100)
+	DevMonitor.show(i, mgr.daddy)

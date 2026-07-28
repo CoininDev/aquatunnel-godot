@@ -2,7 +2,7 @@ extends Node
 
 # Cxunksistemo
 # 1 Abstraktigo
-@export var gen_seed: int = 0
+@export var gen_seed: int = 69
 @export var tile_size: int = 16 #en pikselo
 @export var tiles_per_chunk: int = 16 # 16x16
 

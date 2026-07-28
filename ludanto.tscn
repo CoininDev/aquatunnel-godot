@@ -30,12 +30,15 @@ metadata/_custom_type_script = "uid://cjn3iroiod6f7"
 script = ExtResource("4_mdf1o")
 metadata/_custom_type_script = "uid://csdr44hpgk7p0"
 
-[node name="DevMonitorComp" type="Node" parent="ComponentManager" unique_id=1618739891]
-script = ExtResource("5_su1s5")
-metadata/_custom_type_script = "uid://c3sm73sppoxyd"
-
 [node name="ChunkLoadComp" type="Node" parent="ComponentManager" unique_id=1547052094]
 script = ExtResource("6_gggw3")
 metadata/_custom_type_script = "uid://t6m7bjchd4em"
 
+[node name="DevMonitorComp" type="Node" parent="ComponentManager" unique_id=1499039336]
+script = ExtResource("5_su1s5")
+radius = 20.0
+metadata/_custom_type_script = "uid://c3sm73sppoxyd"
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=219832038]
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
