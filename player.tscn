@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://bfxs41njt4ys"]
 
-[ext_resource type="Script" uid="uid://h350llybwqrc" path="res://Kodoj/Etc/boneco.gd" id="1_8gnnr"]
-[ext_resource type="Texture2D" uid="uid://yfy565qe0h3w" path="res://Ricursoj/Imagoj/diver1.png" id="2_w8rpb"]
-[ext_resource type="Script" uid="uid://cjn3iroiod6f7" path="res://Kodoj/Components/CompManager.gd" id="3_w8rpb"]
-[ext_resource type="Script" uid="uid://csdr44hpgk7p0" path="res://Kodoj/Components/HealthComp.gd" id="4_mdf1o"]
-[ext_resource type="Script" uid="uid://c3sm73sppoxyd" path="res://Kodoj/Components/DevMonitorComp.gd" id="5_su1s5"]
-[ext_resource type="Script" uid="uid://t6m7bjchd4em" path="res://Kodoj/Components/ChunkLoadComp.gd" id="6_gggw3"]
+[ext_resource type="Script" uid="uid://h350llybwqrc" path="res://Code/Etc/boneco.gd" id="1_8gnnr"]
+[ext_resource type="Texture2D" uid="uid://yfy565qe0h3w" path="res://Resources/Imagoj/diver1.png" id="2_w8rpb"]
+[ext_resource type="Script" uid="uid://cjn3iroiod6f7" path="res://Code/Components/CompManager.gd" id="3_w8rpb"]
+[ext_resource type="Script" uid="uid://csdr44hpgk7p0" path="res://Code/Components/HealthComp.gd" id="4_mdf1o"]
+[ext_resource type="Script" uid="uid://c3sm73sppoxyd" path="res://Code/Components/DevMonitorComp.gd" id="5_su1s5"]
+[ext_resource type="Script" uid="uid://t6m7bjchd4em" path="res://Code/Components/ChunkLoadComp.gd" id="6_gggw3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8gnnr"]
 size = Vector2(41, 14)

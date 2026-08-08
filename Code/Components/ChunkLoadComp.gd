@@ -1,6 +1,6 @@
 class_name ChunkLoadComp
 extends Component
-@export var active_chunk_range: int = 40
+@export var active_chunk_range: int = 6
 
 # Dormigxitaj cxunkoj havas 
 @export var sleeping_chunk_range: int = 1

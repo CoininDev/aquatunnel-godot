@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://deotji1vgrikx"]
 
-[ext_resource type="PackedScene" uid="uid://bfxs41njt4ys" path="res://ludanto.tscn" id="1_mx2y5"]
+[ext_resource type="PackedScene" uid="uid://bfxs41njt4ys" path="res://player.tscn" id="1_mx2y5"]
 
 [node name="TestSceno" type="Node2D" unique_id=355062161]
 
