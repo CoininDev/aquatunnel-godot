@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://deotji1vgrikx"]
+
+[ext_resource type="PackedScene" uid="uid://bfxs41njt4ys" path="res://Scene/player.tscn" id="1_h5jv2"]
+[ext_resource type="PackedScene" uid="uid://bktnq4kqatn7n" path="res://Scene/HUD.tscn" id="2_px2i8"]
+[ext_resource type="PackedScene" uid="uid://c0prbx6sqylnf" path="res://Scene/SlotHUD.tscn" id="3_px2i8"]
+[ext_resource type="PackedScene" uid="uid://dr8wysvta5w2x" path="res://Scene/ItemBag.tscn" id="4_oipsw"]
+[ext_resource type="Script" uid="uid://cmwlyq4v1l8fw" path="res://Code/Resources/ItemSlot.gd" id="5_bxoa2"]
+[ext_resource type="Script" uid="uid://td2v6mvxrkbl" path="res://Code/Resources/Item.gd" id="6_kyk22"]
+[ext_resource type="Texture2D" uid="uid://cm0kgwmwphptm" path="res://Resources/images/spr_item_pt_c.png" id="9_aa4lv"]
+
+[sub_resource type="Resource" id="Resource_kyk22"]
+script = ExtResource("6_kyk22")
+name = "item C"
+sprite = ExtResource("9_aa4lv")
+id = "999002"
+metadata/_custom_type_script = "uid://td2v6mvxrkbl"
+
+[sub_resource type="Resource" id="Resource_7qgqr"]
+script = ExtResource("5_bxoa2")
+item = SubResource("Resource_kyk22")
+quantity = 3
+metadata/_custom_type_script = "uid://cmwlyq4v1l8fw"
+
+[node name="TestScene" type="Node2D" unique_id=355062161]
+
+[node name="CharacterBody2D" parent="." unique_id=405415850 instance=ExtResource("1_h5jv2")]
+
+[node name="HUD" parent="." unique_id=613148158 instance=ExtResource("2_px2i8")]
+
+[node name="Inventory" parent="HUD" index="0" unique_id=895366630 node_paths=PackedStringArray("inventory")]
+slot_hud_scene = ExtResource("3_px2i8")
+inventory = NodePath("../../CharacterBody2D/ComponentManager/InventoryComp")
+
+[node name="ItemBag" parent="." unique_id=988535733 instance=ExtResource("4_oipsw")]
+
+[node name="InventoryComp" parent="ItemBag/ComponentManager" parent_id_path=PackedInt32Array(988535733, 2067776555) index="0" unique_id=308437692]
+inventory = Array[ExtResource("5_bxoa2")]([SubResource("Resource_7qgqr")])
+
+[editable path="CharacterBody2D"]
+[editable path="HUD"]
+[editable path="ItemBag"]

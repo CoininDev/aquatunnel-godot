@@ -72,7 +72,7 @@ func gen_chunk_matrix(chunk_pos: Vector2i) -> Dictionary[Vector2i, int]:
 func create_chunk(chunk_pos: Vector2i):
 	# 1. Krei la TileMapLayer
 	var tml = TileMapLayer.new()
-	tml.tile_set = preload("res://Ricursoj/tilesets/WorldTileSet.tres")
+	tml.tile_set = preload("res://Resources/tilesets/WorldTileSet.tres")
 	tml.global_position = chunk_to_local_coords(chunk_pos)
 	# 4. Populigi la cxungon
 	var chunk_data = gen_chunk_matrix(chunk_pos)

@@ -1,16 +1,21 @@
 [gd_scene format=3 uid="uid://bfxs41njt4ys"]
 
 [ext_resource type="Script" uid="uid://h350llybwqrc" path="res://Code/Etc/boneco.gd" id="1_8gnnr"]
-[ext_resource type="Texture2D" uid="uid://yfy565qe0h3w" path="res://Resources/Imagoj/diver1.png" id="2_w8rpb"]
+[ext_resource type="Texture2D" uid="uid://yfy565qe0h3w" path="res://Resources/images/diver1.png" id="2_w8rpb"]
+[ext_resource type="Script" uid="uid://7f6vihk4xvlf" path="res://Code/Components/InventoryArea.gd" id="3_2sw5t"]
 [ext_resource type="Script" uid="uid://cjn3iroiod6f7" path="res://Code/Components/CompManager.gd" id="3_w8rpb"]
 [ext_resource type="Script" uid="uid://csdr44hpgk7p0" path="res://Code/Components/HealthComp.gd" id="4_mdf1o"]
 [ext_resource type="Script" uid="uid://c3sm73sppoxyd" path="res://Code/Components/DevMonitorComp.gd" id="5_su1s5"]
 [ext_resource type="Script" uid="uid://t6m7bjchd4em" path="res://Code/Components/ChunkLoadComp.gd" id="6_gggw3"]
+[ext_resource type="Script" uid="uid://3hn2bjcq4psy" path="res://Code/Components/InventoryComp.gd" id="7_p6qlh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8gnnr"]
 size = Vector2(41, 14)
 
-[node name="Ludanto" type="CharacterBody2D" unique_id=405415850]
+[sub_resource type="CircleShape2D" id="CircleShape2D_ij4jb"]
+radius = 37.01351
+
+[node name="Player" type="CharacterBody2D" unique_id=405415850]
 script = ExtResource("1_8gnnr")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=773201823]
@@ -20,6 +25,14 @@ texture = ExtResource("2_w8rpb")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1423671671]
 position = Vector2(0.5, -1)
 shape = SubResource("RectangleShape2D_8gnnr")
+
+[node name="InventoryArea" type="Area2D" parent="." unique_id=1546533189 node_paths=PackedStringArray("comp")]
+script = ExtResource("3_2sw5t")
+comp = NodePath("../ComponentManager/InventoryComp")
+metadata/_custom_type_script = "uid://7f6vihk4xvlf"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InventoryArea" unique_id=786306870]
+shape = SubResource("CircleShape2D_ij4jb")
 
 [node name="ComponentManager" type="Node" parent="." unique_id=1579562281 node_paths=PackedStringArray("daddy")]
 script = ExtResource("3_w8rpb")
@@ -38,6 +51,10 @@ metadata/_custom_type_script = "uid://t6m7bjchd4em"
 script = ExtResource("5_su1s5")
 radius = 20.0
 metadata/_custom_type_script = "uid://c3sm73sppoxyd"
+
+[node name="InventoryComp" type="Node" parent="ComponentManager" unique_id=299756595]
+script = ExtResource("7_p6qlh")
+metadata/_custom_type_script = "uid://3hn2bjcq4psy"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=219832038]
 drag_horizontal_enabled = true

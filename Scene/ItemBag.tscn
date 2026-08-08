@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dr8wysvta5w2x"]
+
+[ext_resource type="Script" uid="uid://cjn3iroiod6f7" path="res://Code/Components/CompManager.gd" id="1_3gd4w"]
+[ext_resource type="Script" uid="uid://dhjch7jcl8khd" path="res://Code/Etc/item_bag.gd" id="1_fovxm"]
+[ext_resource type="Script" uid="uid://3hn2bjcq4psy" path="res://Code/Components/InventoryComp.gd" id="2_fovxm"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ad210"]
+radius = 20.0
+
+[node name="ItemBag" type="Area2D" unique_id=988535733 groups=["ItemBag"]]
+script = ExtResource("1_fovxm")
+
+[node name="ComponentManager" type="Node" parent="." unique_id=2067776555 node_paths=PackedStringArray("daddy")]
+script = ExtResource("1_3gd4w")
+daddy = NodePath("..")
+metadata/_custom_type_script = "uid://cjn3iroiod6f7"
+
+[node name="InventoryComp" type="Node" parent="ComponentManager" unique_id=308437692]
+script = ExtResource("2_fovxm")
+slots = 1
+metadata/_custom_type_script = "uid://3hn2bjcq4psy"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=742075533]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=405426407]
+shape = SubResource("CircleShape2D_ad210")

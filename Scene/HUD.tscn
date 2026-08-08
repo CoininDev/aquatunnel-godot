@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://bktnq4kqatn7n"]
+
+[ext_resource type="Script" uid="uid://d28pk6ydepgt1" path="res://Code/HUD/inventoryHUD.gd" id="1_0apqc"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=613148158]
+
+[node name="Inventory" type="Control" parent="." unique_id=895366630]
+layout_mode = 3
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+grow_horizontal = 0
+grow_vertical = 2
+script = ExtResource("1_0apqc")
+
+[node name="PanelContainer" type="PanelContainer" parent="Inventory" unique_id=1215302839]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -191.0
+offset_top = -45.0
+offset_right = -11.0
+offset_bottom = 45.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Inventory/PanelContainer" unique_id=349140676]
+custom_minimum_size = Vector2(0, 92)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+draw_focus_border = true
+horizontal_scroll_mode = 0
+scroll_hint_mode = 1
+
+[node name="GridContainer" type="GridContainer" parent="Inventory/PanelContainer/ScrollContainer" unique_id=1234046472]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 4

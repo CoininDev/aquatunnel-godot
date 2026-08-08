@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d2772o1ptahr6"
-path="res://.godot/imported/em.png-0dbae4a7848167895f946b22e456123d.ctex"
+uid="uid://yfy565qe0h3w"
+path="res://.godot/imported/diver1.png-596a7bbfeda947e3497969702af47525.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Resources/Imagoj/em.png"
-dest_files=["res://.godot/imported/em.png-0dbae4a7848167895f946b22e456123d.ctex"]
+source_file="res://Resources/images/diver1.png"
+dest_files=["res://.godot/imported/diver1.png-596a7bbfeda947e3497969702af47525.ctex"]
 
 [params]
 
