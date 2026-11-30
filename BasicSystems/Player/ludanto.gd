@@ -4,10 +4,6 @@ const MAX_SPEED = 300.0
 const ACCELERATION = 500.0
 const DRAG = 400.0
 
-func _ready() -> void:
-	var holder := $ComponentManager.require_component(InventoryHolderComp) as InventoryHolderComp
-	GuiMgr.gui.show_inventory(holder.inventory)
-
 func _physics_process(delta: float) -> void:
 	move(delta)
 	look()
