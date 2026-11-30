@@ -1,22 +1,32 @@
-class_name ChunkLoadComp extends Component
+class_name ChunkLoadComp extends Node
 @export var active_chunk_range: int = 40
 
 # Dormigxitaj cxunkoj havas 
 @export var sleeping_chunk_range: int = 1
 
+## Node whose position drives chunk loading. Defaults to the parent.
+@export var target: Node2D
+
 var current_chunk: Vector2i = Vector2i(999,999)
+
+func _ready() -> void:
+	if target == null:
+		target = get_parent() as Node2D
+	if target == null:
+		push_error("ChunkLoadComp needs a Node2D target (set `target` or parent it under a Node2D)")
+		set_process(false)
 
 func _process(delta: float) -> void:
 	# Tempa sencimigajxo
 	if Input.is_action_just_pressed("action"):
-		World.create_chunk(World.local_to_chunk_coords(mgr.daddy.global_position) + Vector2i(1, 0))
+		World.create_chunk(World.local_to_chunk_coords(target.global_position) + Vector2i(1, 0))
 	
 	if detect_chunk_change():
 		var range = calculate_range()
-		update_chunks(range)
+		World.sync_chunks(range)
 
 func detect_chunk_change() -> bool:
-	var player_pos = mgr.daddy.global_position
+	var player_pos = target.global_position
 	var chunk = World.local_to_chunk_coords(player_pos)
 	if chunk != current_chunk:
 		current_chunk = chunk
@@ -48,18 +58,3 @@ func calculate_range() -> Dictionary[Vector2i, int]:
 		):
 			retorno.set(Vector2i(x, y), 1)
 	return retorno
-
-func update_chunks(data: Dictionary[Vector2i, int]):
-	# by now, sleeping and inactive chunks will be identical
-	var spawned = World.get_children()
-	var spawned_positions: Dictionary[Vector2i, bool] = {}
-	
-	for chunk in spawned:
-		var chunk_pos = World.local_to_chunk_coords(chunk.global_position + Vector2(1, 1))
-		spawned_positions[chunk_pos] = true
-		if not data.has(chunk_pos):
-			chunk.queue_free()
-
-	for chunk_pos in data:
-		if not spawned_positions.has(chunk_pos):
-			World.create_chunk(chunk_pos)
