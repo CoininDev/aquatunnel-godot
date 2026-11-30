@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://bfxs41njt4ys"]
 
 [ext_resource type="Script" uid="uid://h350llybwqrc" path="res://BasicSystems/Player/ludanto.gd" id="1_8gnnr"]
-[ext_resource type="Script" uid="uid://cjn3iroiod6f7" path="res://BasicSystems/Components/CompManager.gd" id="3_w8rpb"]
 [ext_resource type="Script" uid="uid://8xv7tupboav2" path="res://ItemSystem/Classes/SwiftItemStack.gd" id="4_5gbc7"]
 [ext_resource type="Script" uid="uid://csdr44hpgk7p0" path="res://DaemonSystem/Comps/HealthComp.gd" id="4_mdf1o"]
 [ext_resource type="Resource" uid="uid://cljvbhuhr2yy6" path="res://ItemSystem/Example/ItemsData/crystal_data.tres" id="5_6dxsh"]
@@ -164,10 +163,10 @@ metadata/_custom_type_script = "uid://ss2igl3qxsyq"
 script = ExtResource("4_mdf1o")
 metadata/_custom_type_script = "uid://csdr44hpgk7p0"
 
-[node name="DevMonitorComp" type="Node" parent="." unique_id=199014231 node_paths=PackedStringArray("target", "health_comp")]
+[node name="DevMonitorComp" type="Node" parent="." unique_id=199014231 node_paths=PackedStringArray("target", "health_source")]
 script = ExtResource("5_su1s5")
 target = NodePath("..")
-health_comp = NodePath("../HealthComp")
+health_source = NodePath("../HealthComp")
 metadata/_custom_type_script = "uid://c3sm73sppoxyd"
 
 [node name="ChunkLoadComp" type="Node" parent="." unique_id=538358610 node_paths=PackedStringArray("target")]

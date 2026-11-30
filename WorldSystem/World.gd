@@ -69,11 +69,17 @@ func gen_chunk_matrix(chunk_pos: Vector2i) -> Dictionary[Vector2i, int]:
 	return matrix
 
 # 2 Aplikigo
-func create_chunk(chunk_pos: Vector2i):
+# Spawned chunks indexed by chunk position; internal, use the public API below.
+var _chunks: Dictionary[Vector2i, Node] = {}
+
+## Spawns the chunk at `chunk_pos` (no-op if already spawned).
+func create_chunk(chunk_pos: Vector2i) -> void:
+	if is_chunk_spawned(chunk_pos):
+		return
 	# 1. Krei la TileMapLayer
 	var tml = TileMapLayer.new()
 	tml.tile_set = preload("res://WorldSystem/Res/WorldTileSet.tres")
-	tml.global_position = chunk_to_local_coords(chunk_pos)
+	tml.position = chunk_to_local_coords(chunk_pos)
 	# 4. Populigi la cxungon
 	var chunk_data = gen_chunk_matrix(chunk_pos)
 	for x in range(tiles_per_chunk):
@@ -81,30 +87,30 @@ func create_chunk(chunk_pos: Vector2i):
 			var inchunk_coords = Vector2i(x, y)
 			tml.set_cell(inchunk_coords, 0, Vector2i(0, chunk_data[inchunk_coords]))
 	# 5. Apliki
+	_chunks[chunk_pos] = tml
 	add_child(tml)
 
-func get_spawned_chunk_positions() -> Dictionary[Vector2i, bool]:
-	var positions: Dictionary[Vector2i, bool] = {}
-	for chunk in get_children():
-		positions[_chunk_pos_of(chunk)] = true
-	return positions
+## Frees the chunk at `chunk_pos` (no-op if not spawned).
+func free_chunk(chunk_pos: Vector2i) -> void:
+	var chunk: Node = _chunks.get(chunk_pos)
+	_chunks.erase(chunk_pos)
+	if is_instance_valid(chunk):
+		chunk.queue_free()
+
+func is_chunk_spawned(chunk_pos: Vector2i) -> bool:
+	return is_instance_valid(_chunks.get(chunk_pos))
+
+func get_spawned_chunk_positions() -> Array[Vector2i]:
+	return _chunks.keys()
 
 ## Spawns chunks present in `data` and frees spawned chunks absent from it.
 ## By now, sleeping and inactive chunks are treated identically.
 func sync_chunks(data: Dictionary[Vector2i, int]) -> void:
-	var spawned_positions: Dictionary[Vector2i, bool] = {}
-	for chunk in get_children():
-		var chunk_pos = _chunk_pos_of(chunk)
-		spawned_positions[chunk_pos] = true
+	for chunk_pos in _chunks.keys():
 		if not data.has(chunk_pos):
-			chunk.queue_free()
-
+			free_chunk(chunk_pos)
 	for chunk_pos in data:
-		if not spawned_positions.has(chunk_pos):
-			create_chunk(chunk_pos)
-
-func _chunk_pos_of(chunk: Node2D) -> Vector2i:
-	return local_to_chunk_coords(chunk.global_position + Vector2(1, 1))
+		create_chunk(chunk_pos)
 
 # 3 Postaplikigo
 # Gxi estas rezervita por postcxunklokigaj agoj, ekzemple mobspauxnado aux ilspauxnado
