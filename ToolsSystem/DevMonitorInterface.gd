@@ -7,6 +7,7 @@ var namelbl: Label
 var hplbl: Label
 
 func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var margin = MarginContainer.new()
 	var vbox = VBoxContainer.new()
 	margin.add_child(vbox)
