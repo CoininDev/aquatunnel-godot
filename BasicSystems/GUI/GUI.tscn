@@ -2,31 +2,6 @@
 
 [ext_resource type="Script" uid="uid://oasfcgwfn764" path="res://BasicSystems/GUI/GUI.gd" id="1_blnsb"]
 [ext_resource type="Script" uid="uid://dnp6muoj3e72d" path="res://ItemSystem/Classes/SwiftGrid.gd" id="2_otkav"]
-[ext_resource type="Script" uid="uid://8xv7tupboav2" path="res://ItemSystem/Classes/SwiftItemStack.gd" id="3_2b0d8"]
-[ext_resource type="Resource" uid="uid://ckdshb04wcb7" path="res://ItemSystem/Example/ItemsData/potion_data.tres" id="4_kgsw8"]
-[ext_resource type="Script" uid="uid://n72h5cs3yd3b" path="res://ItemSystem/Classes/SwiftRule.gd" id="4_tepxu"]
-[ext_resource type="Script" uid="uid://ddpogvrv0ol54" path="res://ItemSystem/Classes/SwiftInventory.gd" id="5_kgsw8"]
-
-[sub_resource type="Resource" id="Resource_mqaia"]
-script = ExtResource("3_2b0d8")
-item_data = ExtResource("4_kgsw8")
-amount = 2
-metadata/_custom_type_script = "uid://8xv7tupboav2"
-
-[sub_resource type="Resource" id="Resource_a70mr"]
-script = ExtResource("4_tepxu")
-allowed_ids = Array[StringName]([&"Potion"])
-max_quantity = 16
-metadata/_custom_type_script = "uid://n72h5cs3yd3b"
-
-[sub_resource type="Resource" id="Resource_3dd1x"]
-script = ExtResource("5_kgsw8")
-size = 16
-inventory = Dictionary[int, ExtResource("3_2b0d8")]({
-0: SubResource("Resource_mqaia")
-})
-rules = Array[ExtResource("4_tepxu")]([SubResource("Resource_a70mr")])
-metadata/_custom_type_script = "uid://ddpogvrv0ol54"
 
 [node name="Gui" type="CanvasLayer" unique_id=284460138]
 script = ExtResource("1_blnsb")
@@ -63,7 +38,5 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(32, 140)
 layout_mode = 2
 script = ExtResource("2_otkav")
-inventory_size = 16
-swift_inventory = SubResource("Resource_3dd1x")
 slot_size = Vector2i(32, 32)
 metadata/_custom_type_script = "uid://dnp6muoj3e72d"
