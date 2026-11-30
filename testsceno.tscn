@@ -9,7 +9,8 @@ Label/font_sizes/font_size = 10
 
 [node name="TestSceno" type="Node2D" unique_id=355062161]
 
-[node name="Gui" parent="." unique_id=1611859008 instance=ExtResource("1_kn3yv")]
+[node name="Gui" parent="." unique_id=1611859008 node_paths=PackedStringArray("inventory_holder") instance=ExtResource("1_kn3yv")]
+inventory_holder = NodePath("../CharacterBody2D/ComponentManager/InventoryHolderComp")
 
 [node name="CharacterBody2D" parent="." unique_id=405415850 instance=ExtResource("1_mx2y5")]
 
