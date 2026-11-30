@@ -1,12 +1,15 @@
 [gd_scene format=3 uid="uid://deotji1vgrikx"]
 
-[ext_resource type="PackedScene" uid="uid://bfxs41njt4ys" path="res://ludanto.tscn" id="1_mx2y5"]
-[ext_resource type="Script" uid="uid://b08k41yikdl6h" path="res://Kodoj/Etc/DevMonitorInterface.gd" id="2_kn3yv"]
+[ext_resource type="PackedScene" uid="uid://dyorfjympc4og" path="res://BasicSystems/GUI/GUI.tscn" id="1_kn3yv"]
+[ext_resource type="PackedScene" uid="uid://bfxs41njt4ys" path="res://BasicSystems/Player/ludanto.tscn" id="1_mx2y5"]
+[ext_resource type="Script" uid="uid://b08k41yikdl6h" path="res://ToolsSystem/DevMonitorInterface.gd" id="2_kn3yv"]
 
 [sub_resource type="Theme" id="Theme_26gr6"]
 Label/font_sizes/font_size = 10
 
 [node name="TestSceno" type="Node2D" unique_id=355062161]
+
+[node name="Gui" parent="." unique_id=1611859008 instance=ExtResource("1_kn3yv")]
 
 [node name="CharacterBody2D" parent="." unique_id=405415850 instance=ExtResource("1_mx2y5")]
 

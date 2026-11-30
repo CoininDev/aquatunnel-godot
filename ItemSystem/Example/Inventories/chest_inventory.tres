@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SwiftInventory" format=3 uid="uid://dwfa5idqnlndo"]
+
+[ext_resource type="Script" uid="uid://8xv7tupboav2" path="res://ItemSystem/Classes/SwiftItemStack.gd" id="1_a4ol8"]
+[ext_resource type="Script" uid="uid://n72h5cs3yd3b" path="res://ItemSystem/Classes/SwiftRule.gd" id="2_x65k0"]
+[ext_resource type="Script" uid="uid://ddpogvrv0ol54" path="res://ItemSystem/Classes/SwiftInventory.gd" id="3_k7w8b"]
+
+[resource]
+script = ExtResource("3_k7w8b")
+size = 40
+metadata/_custom_type_script = "uid://ddpogvrv0ol54"

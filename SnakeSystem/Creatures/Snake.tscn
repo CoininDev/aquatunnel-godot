@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://b14yw5inxygn6"]
+
+[ext_resource type="Script" uid="uid://d38uxb6yu0lcq" path="res://SnakeSystem/target.gd" id="1_iajxb"]
+[ext_resource type="Texture2D" uid="uid://du00oxlsqu2or" path="res://SnakeSystem/Res/eel.svg" id="2_iajxb"]
+[ext_resource type="Script" uid="uid://buaghiri1oxue" path="res://SnakeSystem/snake_line.gd" id="3_iajxb"]
+[ext_resource type="Script" uid="uid://bcwif8ri877a4" path="res://SnakeSystem/SnakeComponents/render_snake_component.gd" id="4_iajxb"]
+[ext_resource type="Script" uid="uid://dfna2jdm0ylfj" path="res://SnakeSystem/SnakeComponents/wave_effect.gd" id="5_iajxb"]
+
+[node name="Snake" type="Node2D" unique_id=1854187010]
+
+[node name="Target" type="Node2D" parent="." unique_id=294697679]
+script = ExtResource("1_iajxb")
+
+[node name="Polygon2D" type="Polygon2D" parent="Target" unique_id=1528374116]
+position = Vector2(-4, -4)
+color = Color(0, 0, 1, 1)
+polygon = PackedVector2Array(0, 0, 0, 8, 8, 8, 8, 0)
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1359978117 node_paths=PackedStringArray("target")]
+rotation = -0.0060877884
+points = PackedVector2Array(-84.48705, -84.5159, -45.731285, -44.27922, -9.890236, -18.060543, 36.072384, -11.780619, 60.858852, 23.370926, 112.69351, 50.68699)
+width = 20.0
+texture = ExtResource("2_iajxb")
+texture_mode = 1
+joint_mode = 2
+script = ExtResource("3_iajxb")
+segment_count = 18
+target = NodePath("../Target")
+
+[node name="Render" type="Node" parent="Line2D" unique_id=856747619 node_paths=PackedStringArray("line2d")]
+script = ExtResource("4_iajxb")
+line2d = NodePath("..")
+
+[node name="Wave" type="Node" parent="Line2D" unique_id=1688555881]
+script = ExtResource("5_iajxb")
+head_straight_segments = 2
+tail_influence = 5.0
+propulsion_force = 2000.0

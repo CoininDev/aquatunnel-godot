@@ -8,21 +8,38 @@
 
 config_version=5
 
+[addons]
+
+curved_lines_2d/ellipse_center_offset=false
+curved_lines_2d/rect_create_as_path=false
+curved_lines_2d/fill_in_parent_shape_with_brush=false
+curved_lines_2d/fill_color=Color(1, 1, 1, 1)
+curved_lines_2d/stroke_color=Color(1, 1, 1, 1)
+curved_lines_2d/stroke_width=10.0
+curved_lines_2d/add_fill_enabled=false
+curved_lines_2d/add_stroke_enabled=false
+curved_lines_2d/use_line_2d_for_stroke=true
+curved_lines_2d/line_begin_cap=2
+curved_lines_2d/stroke_extrusion_direction=0
+curved_lines_2d/line_joint_mode=2
+curved_lines_2d/line_end_cap=2
+
 [application]
 
 config/name="aquatunnel-godot"
 run/main_scene="uid://deotji1vgrikx"
-config/features=PackedStringArray("4.6", "Forward Plus")
+config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
 DevMonitor="*uid://bygqpsqaotmmx"
 World="*uid://bagd5lv0s2m1m"
+GuiMgr="*uid://ckvkcvudipiyl"
 
 [editor_plugins]
 
-enabled=PackedStringArray()
+enabled=PackedStringArray("res://addons/curved_lines_2d/plugin.cfg")
 
 [input]
 

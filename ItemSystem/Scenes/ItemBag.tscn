@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cwrwvqvsbx4gq"]
+
+[ext_resource type="Script" uid="uid://cfcvg328n8wd3" path="res://ItemSystem/Scenes/item_bag.gd" id="1_8icmo"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3dd1x"]
+
+[node name="ItemBag" type="Area2D" unique_id=579809243]
+script = ExtResource("1_8icmo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=581465909]
+shape = SubResource("CircleShape2D_3dd1x")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=507507645]
