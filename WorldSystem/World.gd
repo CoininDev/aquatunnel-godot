@@ -83,5 +83,28 @@ func create_chunk(chunk_pos: Vector2i):
 	# 5. Apliki
 	add_child(tml)
 
+func get_spawned_chunk_positions() -> Dictionary[Vector2i, bool]:
+	var positions: Dictionary[Vector2i, bool] = {}
+	for chunk in get_children():
+		positions[_chunk_pos_of(chunk)] = true
+	return positions
+
+## Spawns chunks present in `data` and frees spawned chunks absent from it.
+## By now, sleeping and inactive chunks are treated identically.
+func sync_chunks(data: Dictionary[Vector2i, int]) -> void:
+	var spawned_positions: Dictionary[Vector2i, bool] = {}
+	for chunk in get_children():
+		var chunk_pos = _chunk_pos_of(chunk)
+		spawned_positions[chunk_pos] = true
+		if not data.has(chunk_pos):
+			chunk.queue_free()
+
+	for chunk_pos in data:
+		if not spawned_positions.has(chunk_pos):
+			create_chunk(chunk_pos)
+
+func _chunk_pos_of(chunk: Node2D) -> Vector2i:
+	return local_to_chunk_coords(chunk.global_position + Vector2(1, 1))
+
 # 3 Postaplikigo
 # Gxi estas rezervita por postcxunklokigaj agoj, ekzemple mobspauxnado aux ilspauxnado

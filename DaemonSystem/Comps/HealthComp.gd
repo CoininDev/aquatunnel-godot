@@ -1,4 +1,4 @@
-class_name HealthComp extends Component
+class_name HealthComp extends Node
 signal died
 @export var hp = 100
 

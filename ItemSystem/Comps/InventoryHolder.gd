@@ -1,4 +1,4 @@
-class_name InventoryHolderComp extends Component
+class_name InventoryHolderComp extends Node
 
 signal inventory_changed(inventory: SwiftInventory)
 

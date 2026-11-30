@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://bfxs41njt4ys"]
 
 [ext_resource type="Script" uid="uid://h350llybwqrc" path="res://BasicSystems/Player/ludanto.gd" id="1_8gnnr"]
-[ext_resource type="Script" uid="uid://cjn3iroiod6f7" path="res://BasicSystems/Components/CompManager.gd" id="3_w8rpb"]
 [ext_resource type="Script" uid="uid://csdr44hpgk7p0" path="res://DaemonSystem/Comps/HealthComp.gd" id="4_mdf1o"]
 [ext_resource type="Script" uid="uid://c3sm73sppoxyd" path="res://ToolsSystem/Comps/DevMonitorComp.gd" id="5_su1s5"]
 [ext_resource type="Script" uid="uid://t6m7bjchd4em" path="res://WorldSystem/Comps/ChunkLoadComp.gd" id="6_gggw3"]
@@ -130,24 +129,23 @@ script = ExtResource("1_8gnnr")
 position = Vector2(0.5, -1)
 shape = SubResource("RectangleShape2D_8gnnr")
 
-[node name="ComponentManager" type="Node" parent="." unique_id=1579562281 node_paths=PackedStringArray("daddy")]
-script = ExtResource("3_w8rpb")
-daddy = NodePath("..")
-
-[node name="InventoryHolderComp" type="Node" parent="ComponentManager" unique_id=2067131417]
+[node name="InventoryHolderComp" type="Node" parent="." unique_id=2067131417]
 script = ExtResource("6_mqaia")
 metadata/_custom_type_script = "uid://ss2igl3qxsyq"
 
-[node name="HealthComp" type="Node" parent="ComponentManager" unique_id=1910059206]
+[node name="HealthComp" type="Node" parent="." unique_id=1910059206]
 script = ExtResource("4_mdf1o")
 metadata/_custom_type_script = "uid://csdr44hpgk7p0"
 
-[node name="DevMonitorComp" type="Node" parent="ComponentManager" unique_id=199014231]
+[node name="DevMonitorComp" type="Node" parent="." unique_id=199014231 node_paths=PackedStringArray("target", "health_comp")]
 script = ExtResource("5_su1s5")
+target = NodePath("..")
+health_comp = NodePath("../HealthComp")
 metadata/_custom_type_script = "uid://c3sm73sppoxyd"
 
-[node name="ChunkLoadComp" type="Node" parent="ComponentManager" unique_id=538358610]
+[node name="ChunkLoadComp" type="Node" parent="." unique_id=538358610 node_paths=PackedStringArray("target")]
 script = ExtResource("6_gggw3")
+target = NodePath("..")
 metadata/_custom_type_script = "uid://t6m7bjchd4em"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=219832038]
