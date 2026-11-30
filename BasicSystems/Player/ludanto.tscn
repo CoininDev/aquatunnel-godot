@@ -1,16 +1,42 @@
 [gd_scene format=3 uid="uid://bfxs41njt4ys"]
 
 [ext_resource type="Script" uid="uid://h350llybwqrc" path="res://BasicSystems/Player/ludanto.gd" id="1_8gnnr"]
+[ext_resource type="Script" uid="uid://cjn3iroiod6f7" path="res://BasicSystems/Components/CompManager.gd" id="3_w8rpb"]
+[ext_resource type="Script" uid="uid://8xv7tupboav2" path="res://ItemSystem/Classes/SwiftItemStack.gd" id="4_5gbc7"]
 [ext_resource type="Script" uid="uid://csdr44hpgk7p0" path="res://DaemonSystem/Comps/HealthComp.gd" id="4_mdf1o"]
+[ext_resource type="Resource" uid="uid://cljvbhuhr2yy6" path="res://ItemSystem/Example/ItemsData/crystal_data.tres" id="5_6dxsh"]
 [ext_resource type="Script" uid="uid://c3sm73sppoxyd" path="res://ToolsSystem/Comps/DevMonitorComp.gd" id="5_su1s5"]
+[ext_resource type="Resource" uid="uid://ckdshb04wcb7" path="res://ItemSystem/Example/ItemsData/potion_data.tres" id="6_3x8jg"]
 [ext_resource type="Script" uid="uid://t6m7bjchd4em" path="res://WorldSystem/Comps/ChunkLoadComp.gd" id="6_gggw3"]
 [ext_resource type="Script" uid="uid://de3jpss66xjfh" path="res://addons/curved_lines_2d/scalable_vector_shape_2d.gd" id="6_irxre"]
 [ext_resource type="Script" uid="uid://ss2igl3qxsyq" path="res://ItemSystem/Comps/InventoryHolder.gd" id="6_mqaia"]
 [ext_resource type="Script" uid="uid://dlbv4pit17dnu" path="res://addons/curved_lines_2d/scalable_arc.gd" id="7_bu3bu"]
+[ext_resource type="Script" uid="uid://n72h5cs3yd3b" path="res://ItemSystem/Classes/SwiftRule.gd" id="7_y7584"]
 [ext_resource type="Script" uid="uid://dl1t88tthmwts" path="res://addons/curved_lines_2d/scalable_arc_list.gd" id="8_8fd65"]
+[ext_resource type="Script" uid="uid://ddpogvrv0ol54" path="res://ItemSystem/Classes/SwiftInventory.gd" id="8_hdgr3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8gnnr"]
 size = Vector2(41, 14)
+
+[sub_resource type="Resource" id="Resource_w5aws"]
+script = ExtResource("4_5gbc7")
+item_data = ExtResource("5_6dxsh")
+amount = 3
+metadata/_custom_type_script = "uid://8xv7tupboav2"
+
+[sub_resource type="Resource" id="Resource_gk1mu"]
+script = ExtResource("4_5gbc7")
+item_data = ExtResource("6_3x8jg")
+amount = 1
+metadata/_custom_type_script = "uid://8xv7tupboav2"
+
+[sub_resource type="Resource" id="Resource_1jfvc"]
+script = ExtResource("8_hdgr3")
+inventory = Dictionary[int, ExtResource("4_5gbc7")]({
+2: SubResource("Resource_w5aws"),
+5: SubResource("Resource_gk1mu")
+})
+metadata/_custom_type_script = "uid://ddpogvrv0ol54"
 
 [sub_resource type="Curve2D" id="Curve2D_bkmbp"]
 resource_local_to_scene = true
@@ -131,6 +157,7 @@ shape = SubResource("RectangleShape2D_8gnnr")
 
 [node name="InventoryHolderComp" type="Node" parent="." unique_id=2067131417]
 script = ExtResource("6_mqaia")
+template = SubResource("Resource_1jfvc")
 metadata/_custom_type_script = "uid://ss2igl3qxsyq"
 
 [node name="HealthComp" type="Node" parent="." unique_id=1910059206]

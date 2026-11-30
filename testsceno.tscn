@@ -3,6 +3,118 @@
 [ext_resource type="PackedScene" uid="uid://dyorfjympc4og" path="res://BasicSystems/GUI/GUI.tscn" id="1_kn3yv"]
 [ext_resource type="PackedScene" uid="uid://bfxs41njt4ys" path="res://BasicSystems/Player/ludanto.tscn" id="1_mx2y5"]
 [ext_resource type="Script" uid="uid://b08k41yikdl6h" path="res://ToolsSystem/DevMonitorInterface.gd" id="2_kn3yv"]
+[ext_resource type="Script" uid="uid://dlbv4pit17dnu" path="res://addons/curved_lines_2d/scalable_arc.gd" id="3_i7hyr"]
+[ext_resource type="Script" uid="uid://dl1t88tthmwts" path="res://addons/curved_lines_2d/scalable_arc_list.gd" id="4_au80o"]
+
+[sub_resource type="Curve2D" id="Curve2D_h1eit"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 33.208908, 18.775974, 0, 0, 0, 0, -27.346497, 18.796032, 0, 0, 0, 0, -34.614536, 8.174213, 0, 0, 0, 0, -34.2215, -11.246105, 0, 0, 0, 0, -27.359665, -18.796032, 0, 0, 0, 0, 34.614532, -16.691246)
+}
+point_count = 6
+
+[sub_resource type="Resource" id="Resource_xvlgq"]
+resource_local_to_scene = true
+script = ExtResource("4_au80o")
+
+[sub_resource type="Curve2D" id="Curve2D_0sbxo"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 0, 21.441158, 39.523174, 0, 21.82865, 0, -21.82865, 0, 0, 38.82158, 0, 21.441158, 0, -21.441158, -39.523174, 0, -21.82865, 0, 21.82865, 0, 0, -38.82158, 0, -21.441158, 0, 0, 39.523174, 0)
+}
+point_count = 5
+
+[sub_resource type="Resource" id="Resource_v518d"]
+resource_local_to_scene = true
+script = ExtResource("4_au80o")
+
+[sub_resource type="Curve2D" id="Curve2D_dlghs"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 0, 7.491489, 12.862572, 0, 7.103998, 0, -7.103998, 0, 0, 13.564166, 0, 7.491489, 0, -7.491489, -12.862572, 0, -7.103998, 0, 7.103998, 0, 0, -13.564166, 0, -7.491489, 0, 0, 12.862572, 0)
+}
+point_count = 5
+
+[sub_resource type="Resource" id="Resource_nsrjj"]
+resource_local_to_scene = true
+script = ExtResource("4_au80o")
+
+[sub_resource type="Curve2D" id="Curve2D_vigd2"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -50.61538, -14.509804, -4.475609, -3.3364182, 12.848215, 9.57792, -40.793053, -0.94564056, -15.998886, -0.92137146, 9.8934, 0.569756, 4.5767517, 14.957176, 0, 0, 3.43002, 2.828886, 33.576004, 8.408958, -3.4300232, -0.34599304, 1.28439, -0.267243, 43.86606, 12.61853, -1.8422241, 4.2903137, 1.50888, -3.51401, 49.011093, 7.941231, 3.3577423, 3.2313538, -5.67215, -5.458639, 48.543365, -3.2842865, -0.09283447, -0.044204712, 0, 0, 37.785583, -7.026123, 0, 0, 0, 0, 32.172836, -2.3488235, 9.273956, 1.4525375, -12.843933, -2.0116959, 4.1090393, -0.010169983, 0, 0, 0, 0, -31.906181, -14.977531, 0, 0, 0, 0, -50.61538, -14.509804)
+}
+point_count = 12
+
+[sub_resource type="Resource" id="Resource_kdtwo"]
+resource_local_to_scene = true
+script = ExtResource("4_au80o")
+
+[sub_resource type="Curve2D" id="Curve2D_6yqqw"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -50.41637, 14.509802, -4.475609, 3.3364182, 12.848214, -9.577923, -40.594048, 0.94563484, -15.9988785, 0.92136765, 9.8934, -0.5697561, 4.775757, -14.95718, 0, 0, 3.22338, -2.436393, 33.77501, -8.408962, -3.8330688, -0.6120329, 2.12112, 0.3407741, 44.065063, -12.618531, -1.5125275, -2.1665497, 2.1776, 3.741839, 49.2101, -7.9412327, 1.5069122, -3.7418404, -1.93971, 1.500545, 48.74237, 3.2842846, 9.5168915, -0.3348236, 0, 0, 37.984573, 7.026125, 0, 0, 0, 0, 32.371826, 2.3488274, 9.273956, -1.4525433, -12.84391, 2.011689, 4.308029, 0.010177612, 0, 0, 0, 0, -31.707169, 14.977533, 0, 0, 0, 0, -50.41637, 14.509802)
+}
+point_count = 12
+
+[sub_resource type="Resource" id="Resource_n2xud"]
+resource_local_to_scene = true
+script = ExtResource("4_au80o")
+
+[sub_resource type="Curve2D" id="Curve2D_ar0kk"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 4.44359, -0.182716, -58.93399, -19.83353, -6.7450714, -0.62389565, 0, 0, -42.329575, -23.341507, 0, 0, 0, 0, -9.664429, -19.129173, 0, 0, 0.27832, -0.07587, 34.798843, -13.986908, 0, 0, 6.21055, 1.542841, 45.3864, -41.205227, -1.7197418, -8.052597, -0.11954, 0.13467, 59.167816, -29.889723, 0, 0, 0, 0, 39.716904, -5.34079, 0, 0, 0, 0, -9.675369, -2.6222534, 0, 0, 0, 0, -41.139587, -0.8904724, 0, 0, 0, 0, -9.654816, 1.275219, 0, 0, 0, 0, 40.45862, 4.72229, 0, 0, -4.13181, 10.057926, 59.167816, 25.77013, 3.2622375, -2.231865, 0, 0, 48.410034, 41.205227, -0.9073639, -0.09473419, 0, 0, 36.24907, 15.947811, 0, 0, 0, 0, -9.998993, 19.03616, 0, 0, -9.91873, -0.911753, -42.703247, 21.220089, 5.7656403, 0.5599289, 0, 0, -59.16783, 15.480076)
+}
+point_count = 17
+
+[sub_resource type="Resource" id="Resource_kbmqn"]
+resource_local_to_scene = true
+script = ExtResource("4_au80o")
+
+[sub_resource type="Curve2D" id="Curve2D_ry3va"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 4.32307, 0, 28.388084, -23.482182, 0, -4.32307, 0, 0, 36.215477, -15.654787, 0, 0, 0, 4.32307, 36.215477, 15.654785, 4.32307, 0, 0, 0, 28.388084, 23.482182, 0, 0, -4.32307, 0, -28.388083, 23.482182, 0, 4.32307, 0, 0, -36.215477, 15.654785, 0, 0, 0, -4.32307, -36.215477, -15.654787, -4.32307, 0, 0, 0, -28.388083, -23.482182, 0, 0, 4.32307, 0, 28.388084, -23.482182)
+}
+point_count = 9
+
+[sub_resource type="Resource" id="Resource_mdsiq"]
+resource_local_to_scene = true
+script = ExtResource("4_au80o")
+
+[sub_resource type="Curve2D" id="Curve2D_8epjn"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 1.1508566, 0, 7.8219194, -2.591985, 0, -1.1508566, 0, 0, 9.905671, -0.50823236, 0, 0, 0, 1.1508566, 9.905671, 0.50823236, 1.1508566, 0, 0, 0, 7.8219194, 2.591985, 0, 0, -1.1508566, 0, -7.8219185, 2.591985, 0, 1.1508566, 0, 0, -9.905671, 0.50823236, 0, 0, 0, -1.1508566, -9.905671, -0.50823236, -1.1508566, 0, 0, 0, -7.8219185, -2.591985, 0, 0, 1.1508566, 0, 7.8219194, -2.591985)
+}
+point_count = 9
+
+[sub_resource type="Resource" id="Resource_8nti0"]
+resource_local_to_scene = true
+script = ExtResource("4_au80o")
+
+[sub_resource type="Curve2D" id="Curve2D_j6x7c"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 4.992841, 0, 27.175388, -11.2449875, 0, -4.992841, 0, 0, 36.215477, -2.2048988, 0, 0, 0, 4.992841, 36.215477, 2.2048988, 4.992841, 0, 0, 0, 27.175388, 11.2449875, 0, 0, -4.992841, 0, -27.175388, 11.2449875, 0, 4.992841, 0, 0, -36.215477, 2.2048988, 0, 0, 0, -4.992841, -36.215477, -2.2048988, -4.992841, 0, 0, 0, -27.175388, -11.2449875, 0, 0, 4.992841, 0, 27.175388, -11.2449875)
+}
+point_count = 9
+
+[sub_resource type="Resource" id="Resource_15mt3"]
+resource_local_to_scene = true
+script = ExtResource("4_au80o")
+
+[sub_resource type="Curve2D" id="Curve2D_o7rxy"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 1.1508566, 0, 7.8219194, -2.591985, 0, -1.1508566, 0, 0, 9.905671, -0.50823236, 0, 0, 0, 1.1508566, 9.905671, 0.50823236, 1.1508566, 0, 0, 0, 7.8219194, 2.591985, 0, 0, -1.1508566, 0, -7.8219185, 2.591985, 0, 1.1508566, 0, 0, -9.905671, 0.50823236, 0, 0, 0, -1.1508566, -9.905671, -0.50823236, -1.1508566, 0, 0, 0, -7.8219185, -2.591985, 0, 0, 1.1508566, 0, 7.8219194, -2.591985)
+}
+point_count = 9
+
+[sub_resource type="Resource" id="Resource_j412d"]
+resource_local_to_scene = true
+script = ExtResource("4_au80o")
 
 [sub_resource type="Theme" id="Theme_26gr6"]
 Label/font_sizes/font_size = 10
@@ -14,6 +126,46 @@ inventory_holder = NodePath("../CharacterBody2D/InventoryHolderComp")
 
 [node name="CharacterBody2D" parent="." unique_id=405415850 instance=ExtResource("1_mx2y5")]
 
+[node name="body" parent="CharacterBody2D/gfx/Camada 1" parent_id_path=PackedInt32Array(405415850, 1676372844) index="0" unique_id=1378953017]
+curve = SubResource("Curve2D_h1eit")
+arc_list = SubResource("Resource_xvlgq")
+
+[node name="path4" parent="CharacterBody2D/gfx/Camada 1/head" parent_id_path=PackedInt32Array(405415850, 1732880703) index="0" unique_id=1688357649]
+curve = SubResource("Curve2D_0sbxo")
+arc_list = SubResource("Resource_v518d")
+
+[node name="path5" parent="CharacterBody2D/gfx/Camada 1/head" parent_id_path=PackedInt32Array(405415850, 1732880703) index="1" unique_id=1584996374]
+curve = SubResource("Curve2D_dlghs")
+arc_list = SubResource("Resource_nsrjj")
+
+[node name="left body" parent="CharacterBody2D/gfx/Camada 1" parent_id_path=PackedInt32Array(405415850, 1676372844) index="2" unique_id=1823760870]
+curve = SubResource("Curve2D_vigd2")
+arc_list = SubResource("Resource_kdtwo")
+
+[node name="right arm" parent="CharacterBody2D/gfx/Camada 1" parent_id_path=PackedInt32Array(405415850, 1676372844) index="3" unique_id=1337869167]
+curve = SubResource("Curve2D_6yqqw")
+arc_list = SubResource("Resource_n2xud")
+
+[node name="legs" parent="CharacterBody2D/gfx/Camada 1" parent_id_path=PackedInt32Array(405415850, 1676372844) index="4" unique_id=2112845358]
+curve = SubResource("Curve2D_ar0kk")
+arc_list = SubResource("Resource_kbmqn")
+
+[node name="bag" parent="CharacterBody2D/gfx/Camada 1/g2" parent_id_path=PackedInt32Array(405415850, 962534174) index="0" unique_id=357205186]
+curve = SubResource("Curve2D_ry3va")
+arc_list = SubResource("Resource_mdsiq")
+
+[node name="point" parent="CharacterBody2D/gfx/Camada 1/g2" parent_id_path=PackedInt32Array(405415850, 962534174) index="1" unique_id=1731295968]
+curve = SubResource("Curve2D_8epjn")
+arc_list = SubResource("Resource_8nti0")
+
+[node name="tank" parent="CharacterBody2D/gfx/Camada 1/g2" parent_id_path=PackedInt32Array(405415850, 962534174) index="2" unique_id=1905897493]
+curve = SubResource("Curve2D_j6x7c")
+arc_list = SubResource("Resource_15mt3")
+
+[node name="light" parent="CharacterBody2D/gfx/Camada 1/g2" parent_id_path=PackedInt32Array(405415850, 962534174) index="3" unique_id=1249923171]
+curve = SubResource("Curve2D_o7rxy")
+arc_list = SubResource("Resource_j412d")
+
 [node name="DevMonitorInterface" type="PanelContainer" parent="." unique_id=1134639343]
 visible = false
 z_index = 1
@@ -22,3 +174,5 @@ offset_bottom = 40.0
 theme = SubResource("Theme_26gr6")
 script = ExtResource("2_kn3yv")
 metadata/_custom_type_script = "uid://b08k41yikdl6h"
+
+[editable path="CharacterBody2D"]
