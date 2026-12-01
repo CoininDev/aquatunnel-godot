@@ -11,4 +11,5 @@ func show(info: DevMonitorInfo):
 	interface.set_position(info.pos)
 
 func empty() -> void:
-	interface.visible = false
+	if interface:
+		interface.visible = false
