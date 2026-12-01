@@ -33,7 +33,9 @@ func _ready() -> void:
 	if inventory_view == null or not "swift_inventory" in inventory_view:
 		push_warning("GUI: no inventory view (`%s`) with `swift_inventory`; inventory will not be shown" % INVENTORY_VIEW_NAME)
 		inventory_view = null
-	_refresh()
+	# Without a holder, keep whatever inventory the view was authored with.
+	if inventory_holder:
+		_refresh()
 
 func show_inventory(inv: Resource) -> void:
 	if inventory_view:
