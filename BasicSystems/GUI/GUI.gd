@@ -2,7 +2,6 @@ class_name GUI extends Node
 
 ## Unique name of the inventory view inside the GUI scene (fallback for `inventory_view`).
 const INVENTORY_VIEW_NAME := "%SwiftGrid"
-const GUI_MGR_PATH := ^"/root/GuiMgr"
 
 ## Optional, duck-typed: any Node exposing `signal inventory_changed(inventory)` and an
 ## `inventory` property. The HUD displays that inventory and follows its changes.
@@ -23,11 +22,6 @@ const GUI_MGR_PATH := ^"/root/GuiMgr"
 @export var inventory_view: Control
 
 func _ready() -> void:
-	var gui_mgr := get_node_or_null(GUI_MGR_PATH)
-	if gui_mgr:
-		gui_mgr.gui = self
-	else:
-		push_warning("GUI: GuiMgr autoload not found; GUI will not be globally reachable")
 	if inventory_view == null:
 		inventory_view = get_node_or_null(INVENTORY_VIEW_NAME) as Control
 	if inventory_view == null or not "swift_inventory" in inventory_view:

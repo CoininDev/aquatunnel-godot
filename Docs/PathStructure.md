@@ -28,6 +28,7 @@ There is no custom component framework; Godot's node tree is the composition mec
 - **BasicSystems** depends on no other system's classes. It talks to other systems only through duck-typed contracts (e.g. `GUI.inventory_holder` is any `Node` with `signal inventory_changed(inventory)` and an `inventory` property; `GUI.inventory_view` is any `Control` with `swift_inventory`).
 - **Gameplay systems** (ItemSystem, DaemonSystem, WorldSystem, WeaponSystem, SnakeSystem...) may depend on BasicSystems, but never import concrete classes from each other.
 - **ToolsSystem** only uses duck-typing (e.g. `DevMonitorComp.health_source` is any `Node` with `hp`) and its own `DevMonitor` autoload, looked up with `get_node_or_null`; without it, monitoring is disabled with a warning.
+- The GUI is a regular scene, not an autoload: systems that need it receive it via `@export`.
 - **Autoloads** are accessed behind stable, high-level APIs and should be injectable: e.g. `ChunkLoadComp` only computes the desired chunk set and calls `world.sync_chunks(data)`; `World` owns spawning/freeing internally. `ChunkLoadComp.world` defaults to the `World` autoload but accepts any node with the same API (useful for tests).
 - Inter-system communication preferably goes through signals on nodes injected via `@export`.
 - Goal: any system can be removed or tested in isolation; missing dependencies degrade gracefully with clear warnings.

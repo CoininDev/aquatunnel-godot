@@ -35,7 +35,6 @@ config/icon="res://icon.svg"
 
 DevMonitor="*uid://bygqpsqaotmmx"
 World="*uid://bagd5lv0s2m1m"
-GuiMgr="*uid://ckvkcvudipiyl"
 
 [editor_plugins]
 
